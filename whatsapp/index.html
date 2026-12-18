@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vayle's Gold Group</title>
+<meta name="theme-color" content="#0b0b0f">
+<script>
+var CONFIG = {
+  WHATSAPP_URL: "https://chat.whatsapp.com/EEzXkHSJvyWDjxgiHZQuRt",
+  DELAY_SECONDS: 1.5
+};
+</script>
+<style>
+  :root{--bg:#0b0b0f;--gold:#d4af37;--gold2:#f6e27a;--wa:#25d366;--wa2:#128c7e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center}
+  body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(45% 35% at 50% 0%,rgba(212,175,55,.16),transparent 70%);pointer-events:none}
+  .wrap{position:relative;width:100%;max-width:440px;padding:22px 18px;display:flex;flex-direction:column;gap:26px;text-align:center}
+  .redirect{padding:12px 16px;border-radius:14px;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.35);font-size:15px;color:#e8fcef}
+  .redirect strong{color:#5be08e}
+  .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wa2),var(--wa))}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:38px;line-height:1.1;
+    background:linear-gradient(180deg,#fff 10%,var(--gold2) 60%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{display:block;padding:17px 18px;border-radius:16px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;
+    background:linear-gradient(135deg,var(--wa),var(--wa2));box-shadow:0 12px 28px rgba(37,211,102,.25)}
+  .btn:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="redirect">
+    <span id="rdText">Opening <strong>WhatsApp</strong>...</span>
+    <div class="bar"><i id="rdBar"></i></div>
+  </div>
+  <h1>Vayle's Gold Group</h1>
+  <a class="btn" id="btn" href="#">Join WhatsApp Group</a>
+</main>
+<script>
+(function(){
+  var url = CONFIG.WHATSAPP_URL;
+  var btn = document.getElementById("btn");
+  btn.href = url;
+  var sent = false;
+  function openWhatsApp(){
+    if (sent) return; sent = true;
+    setTimeout(function(){ location.href = url; }, 200);
+    setTimeout(function(){
+      sent = false;
+      document.getElementById("rdText").innerHTML = "Didn't open? Tap <strong>Join WhatsApp Group</strong> below";
+    }, 2500);
+  }
+  btn.addEventListener("click", function(e){ e.preventDefault(); openWhatsApp(); });
+  var total = Math.max(0, Number(CONFIG.DELAY_SECONDS) || 0);
+  if (total === 0) { openWhatsApp(); return; }
+  var bar = document.getElementById("rdBar"), start = Date.now();
+  var t = setInterval(function(){
+    var el = (Date.now() - start) / 1000;
+    bar.style.width = Math.min(100, el / total * 100) + "%";
+    if (el >= total) { clearInterval(t); openWhatsApp(); }
+  }, 40);
+})();
+</script>
+</body>
+</html>
